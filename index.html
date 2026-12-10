@@ -9,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    color-scheme:dark;
     --bg:#0b0b16;
     --bg-soft:#121222;
     --card:rgba(255,255,255,0.04);
@@ -28,7 +27,6 @@
     --line:rgba(255,255,255,0.09);
   }
   [data-theme="light"]{
-    color-scheme:light;
     --bg:#f6f7fc;
     --bg-soft:#eef0fa;
     --card:#ffffff;
@@ -50,6 +48,7 @@
     color:var(--text);
     font-family:'Noto Sans KR', sans-serif;
     line-height:1.7;
+    transition:background .4s ease, color .4s ease;
     overflow-x:hidden;
     word-break:keep-all;
     overflow-wrap:anywhere;
@@ -59,7 +58,7 @@
   .en{font-family:'Sora','Noto Sans KR',sans-serif;}
 
   /* ---------- gradient orbs ---------- */
-  .orb{position:fixed; border-radius:50%; filter:blur(90px); opacity:.45; z-index:0; pointer-events:none; transform:translateZ(0);}
+  .orb{position:fixed; border-radius:50%; filter:blur(90px); opacity:.45; z-index:0; pointer-events:none; transition:opacity .4s;}
   [data-theme="light"] .orb{opacity:.25;}
   .orb-1{width:520px; height:520px; background:radial-gradient(circle, #6366f1, transparent 70%); top:-160px; left:-120px;}
   .orb-2{width:460px; height:460px; background:radial-gradient(circle, #8b5cf6, transparent 70%); top:30vh; right:-160px;}
@@ -77,18 +76,19 @@
     position:fixed; top:0; left:0; right:0; z-index:100;
     background:var(--nav-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
+    transition:background .4s ease;
   }
   .nav-inner{
     max-width:1080px; margin:0 auto; padding:0 24px;
     display:flex; align-items:center; justify-content:space-between; height:64px;
   }
-  .logo{font-family:'Sora',sans-serif; font-weight:800; font-size:18px; text-decoration:none; color:var(--text); letter-spacing:-0.5px; white-space:nowrap;}
+  .logo{font-family:'Sora',sans-serif; font-weight:800; font-size:18px; text-decoration:none; color:var(--text); letter-spacing:-0.5px;}
   .logo span{background:linear-gradient(120deg,var(--grad-a),var(--grad-b)); -webkit-background-clip:text; background-clip:text; color:transparent;}
   .nav-links{display:flex; gap:4px; align-items:center; position:relative;}
   .nav-links a{
-    text-decoration:none; color:var(--text-dim); font-size:13.5px; font-weight:500;
-    padding:8px 11px; border-radius:10px; transition:color .2s;
-    position:relative; z-index:1; white-space:nowrap;
+    text-decoration:none; color:var(--text-dim); font-size:14px; font-weight:500;
+    padding:8px 14px; border-radius:10px; transition:color .2s;
+    position:relative; z-index:1;
   }
   .nav-links a:hover{color:var(--text);}
   .pill{
@@ -106,16 +106,13 @@
     transition:transform .2s ease, background .2s;
     color:var(--text);
   }
-  @media (hover:hover) and (pointer:fine){
-    .theme-btn:hover{transform:rotate(15deg) scale(1.05);}
-  }
+  .theme-btn:hover{transform:rotate(15deg) scale(1.05);}
   .menu-btn{display:none; appearance:none; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer;}
 
-  @media (max-width:960px){
+  @media (max-width:820px){
     .nav-links{
       position:fixed; top:64px; right:0; left:0;
-      background:var(--bg-soft);
-      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      background:var(--nav-bg); backdrop-filter:blur(20px);
       flex-direction:column; align-items:stretch; padding:12px 24px 20px;
       border-bottom:1px solid var(--line);
       display:none;
@@ -250,63 +247,11 @@
   @media (max-width:640px){ .t-body-inner ul{grid-template-columns:1fr;} }
 
   /* ---------- career detail (경력기술서) ---------- */
-  .detail-list{padding-left:0; margin-bottom:20px;}
+  .detail-list{padding-left:0;}
   .detail-list .t-item{margin-bottom:16px;}
   .detail-list .t-item::before{display:none;}
-  .d-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .d-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
   .d-badges .t-period{margin-top:0;}
-
-  /* 현재 재직 회사 헤더 */
-  .cur-job{
-    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    background:linear-gradient(120deg, rgba(99,102,241,.14), rgba(139,92,246,.14));
-    border:1px solid var(--chip-border); border-radius:22px;
-    padding:22px 28px; margin-bottom:22px;
-  }
-  .cur-job h3{font-size:19px; font-weight:800; letter-spacing:-0.3px;}
-  .cur-job .cj-meta{font-size:13.5px; color:var(--text-dim); margin-top:3px;}
-  .cur-job .cj-tags{display:flex; gap:8px; flex-wrap:wrap;}
-  .cur-job .t-period{margin-top:0;}
-  .sub-h{
-    font-size:15px; font-weight:700; color:var(--text-dim);
-    margin:34px 0 16px; padding-left:2px;
-  }
-
-  /* ---------- before / after 도식 ---------- */
-  .ba-wrap{
-    display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:center;
-    margin-top:44px;
-  }
-  .ba-col{
-    background:var(--card); border:1px solid var(--card-border); border-radius:22px;
-    padding:24px 22px; text-align:center;
-  }
-  .ba-col.ba-after{border-color:var(--chip-border);}
-  .ba-tag{
-    display:inline-block; font-family:'Sora'; font-size:11px; font-weight:800; letter-spacing:2px;
-    padding:4px 13px; border-radius:100px; margin-bottom:16px;
-    background:rgba(255,255,255,.06); color:var(--text-dim); border:1px solid var(--card-border);
-  }
-  .ba-tag.on{background:rgba(74,222,128,.12); color:#4ade80; border-color:rgba(74,222,128,.4);}
-  .ba-flow{display:flex; flex-direction:column; gap:8px;}
-  .ba-node{
-    font-size:13.5px; padding:10px 14px; border-radius:12px;
-    background:rgba(255,255,255,.05); border:1px solid var(--card-border); color:var(--text);
-  }
-  .ba-after .ba-node{background:var(--chip-bg); border-color:var(--chip-border); color:var(--chip-text);}
-  .ba-arrow{font-size:17px; color:var(--text-dim); margin:10px 0 8px;}
-  .ba-out{font-size:13px; font-weight:600; padding:11px 14px; border-radius:12px; line-height:1.6;}
-  .ba-bad{background:rgba(248,113,113,.1); color:#f87171; border:1px solid rgba(248,113,113,.32);}
-  .ba-good{background:rgba(74,222,128,.1); color:#4ade80; border:1px solid rgba(74,222,128,.34);}
-  .ba-mid{
-    font-family:'Sora'; font-size:26px; font-weight:800;
-    background:linear-gradient(120deg,var(--grad-a),var(--grad-b));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  @media (max-width:820px){
-    .ba-wrap{grid-template-columns:1fr; gap:12px;}
-    .ba-mid{transform:rotate(90deg);}
-  }
 
   /* ---------- competency chips ---------- */
   .chip-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
@@ -354,87 +299,6 @@
   @media (max-width:820px){
     .proj-card{grid-template-columns:1fr;}
     .proj-visual{min-height:220px;}
-  }
-
-  /* ---------- live showcase (민원 시스템 아이폰 목업) ---------- */
-  .show-grid{display:grid; grid-template-columns:auto 1fr; gap:56px; align-items:center;}
-  .phone-wrap{display:flex; justify-content:center;}
-  .phone-wrap.reveal{transform:translateY(90px) rotate(5deg) scale(.95); transition:opacity .9s ease, transform 1s cubic-bezier(.22,.9,.3,1);}
-  .phone-wrap.reveal.in{transform:none;}
-  .phone{
-    width:290px; height:600px; border-radius:46px;
-    background:#05050c;
-    border:9px solid #1d1d2b;
-    box-shadow:0 30px 80px rgba(99,102,241,.35), 0 0 0 1.5px rgba(139,92,246,.35);
-    position:relative; overflow:hidden; flex-shrink:0;
-  }
-  @media (prefers-reduced-motion: no-preference){
-    .phone-wrap.in .phone{animation:floaty 5.5s ease-in-out infinite;}
-  }
-  @keyframes floaty{50%{transform:translateY(-10px);}}
-  .p-island{
-    position:absolute; top:10px; left:50%; transform:translateX(-50%);
-    width:88px; height:24px; border-radius:100px; background:#000; z-index:5;
-  }
-  .p-screen{position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column;}
-  .p-screen iframe{width:100%; height:100%; border:0;}
-  /* 목업 화면 (실제 URL 연결 전 기본 표시) */
-  .p-head{
-    padding:44px 18px 14px; background:linear-gradient(135deg,#6366f1,#8b5cf6);
-    color:#fff; flex-shrink:0;
-  }
-  .p-head b{font-size:15px; display:flex; align-items:center; gap:7px;}
-  .p-head b::before{content:""; width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80;}
-  .p-head span{font-size:11px; opacity:.85;}
-  .p-body{padding:14px; overflow:hidden; flex:1; background:#0e0e1c;}
-  .p-cats{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
-  .p-cats i{
-    font-style:normal; font-size:11px; font-weight:600; padding:5px 11px; border-radius:100px;
-    background:rgba(139,92,246,.16); color:#b8a6ff; border:1px solid rgba(139,92,246,.4);
-  }
-  .p-field{
-    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:13px;
-    padding:11px 13px; font-size:12px; color:#8e93b8; margin-bottom:9px;
-  }
-  .p-btn{
-    background:linear-gradient(120deg,#6366f1,#8b5cf6); color:#fff; text-align:center;
-    border-radius:13px; padding:11px; font-size:13px; font-weight:700; margin-bottom:15px;
-  }
-  .p-list b{font-size:11.5px; color:#9aa0c3; display:block; margin-bottom:7px;}
-  .p-item{
-    display:flex; justify-content:space-between; align-items:center; gap:8px;
-    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
-    border-radius:12px; padding:9px 12px; margin-bottom:7px; font-size:11.5px; color:#c9cce6;
-  }
-  .p-item em{
-    font-style:normal; font-size:10px; font-weight:700; padding:3px 8px; border-radius:100px; flex-shrink:0;
-  }
-  .st-done{background:rgba(74,222,128,.15); color:#4ade80; border:1px solid rgba(74,222,128,.4);}
-  .st-ing{background:rgba(251,191,36,.14); color:#fbbf24; border:1px solid rgba(251,191,36,.4);}
-  .st-new{background:rgba(99,102,241,.18); color:#a5b4fc; border:1px solid rgba(99,102,241,.45);}
-
-  .show-info .live-badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:12.5px; font-weight:700; padding:6px 14px; border-radius:100px;
-    background:rgba(74,222,128,.1); color:#4ade80; border:1px solid rgba(74,222,128,.35);
-    margin-bottom:18px;
-  }
-  .live-badge::before{content:""; width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 10px #4ade80; animation:pulse 1.8s infinite;}
-  @keyframes pulse{50%{opacity:.35;}}
-  .show-info h3{font-size:clamp(22px,3.5vw,30px); font-weight:900; letter-spacing:-0.5px; line-height:1.35; margin-bottom:16px;}
-  .show-info p{color:var(--text-dim); font-size:15.5px; margin-bottom:14px;}
-  .show-info p strong{color:var(--text);}
-  .show-stats{display:flex; gap:14px; flex-wrap:wrap; margin-top:24px;}
-  .show-stat{
-    background:var(--card); border:1px solid var(--card-border); border-radius:16px;
-    padding:14px 22px; text-align:center;
-  }
-  .show-stat b{font-family:'Sora'; font-size:20px; display:block;}
-  .show-stat span{font-size:12px; color:var(--text-dim);}
-  @media (max-width:900px){
-    .show-grid{grid-template-columns:1fr; gap:40px;}
-    .show-info{text-align:center;}
-    .show-stats{justify-content:center;}
   }
 
   /* ---------- special / license ---------- */
@@ -515,9 +379,9 @@
       <span class="pill" aria-hidden="true"></span>
       <a href="#about">About</a>
       <a href="#career">Career</a>
-      <a href="#live">Live</a>
-      <a href="#project">Project</a>
+      <a href="#detail">Detail</a>
       <a href="#skills">Competency</a>
+      <a href="#project">Project</a>
       <a href="#special">Experience</a>
       <a href="#contact">Contact</a>
       <button class="theme-btn" id="themeBtn" aria-label="테마 전환">🌙</button>
@@ -533,14 +397,13 @@
     <p class="sub">법학 전공을 통한 법률리스크 대응 감각과 총무 업무 <b>5년차</b>의 현장 경험으로,<br>
       단순한 업무 처리가 아닌 <b>기업 운영의 기반</b>을 설계합니다.</p>
     <div class="hero-cta">
-      <a class="btn btn-grad" href="#live">대표 프로젝트 보기</a>
-      <a class="btn btn-ghost" href="#career">경력 &amp; 성과</a>
-      <a class="btn btn-ghost" href="./yooyonghwan-portfolio.pdf" download>📄 이력서 PDF</a>
+      <a class="btn btn-grad" href="#project">대표 프로젝트 보기</a>
+      <a class="btn btn-ghost" href="#career">경력 살펴보기</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><b class="grad-text en">5Y</b><span>총 경력 (총무·자산관리)</span></div>
-      <div class="stat"><b class="grad-text en">400명</b><span>담당 사업장 상주 인원</span></div>
-      <div class="stat"><b class="grad-text en">80억+</b><span>담당 프로젝트 총 규모</span></div>
+      <div class="stat"><b class="grad-text en">5</b><span>주요 프로젝트 수행</span></div>
+      <div class="stat"><b class="grad-text en">85억+</b><span>담당 프로젝트 총 규모</span></div>
     </div>
   </div>
 </header>
@@ -571,163 +434,27 @@
   </div>
 </section>
 
-<!-- CAREER (경력 & 성과 통합) -->
+<!-- CAREER -->
 <section id="career">
   <div class="wrap">
     <div class="reveal">
       <div class="sec-label">Career</div>
-      <h2 class="sec-title">경력 <span class="grad-text">&amp; 핵심 성과</span></h2>
-      <p class="sec-desc">상주 인원 400명 사업장에서 인사·노무·총무·계약 실무를 수행하며 만든 결과입니다. 각 항목을 클릭하면 세부 내용이 열립니다.</p>
+      <h2 class="sec-title">경력 <span class="grad-text">타임라인</span></h2>
+      <p class="sec-desc">총 경력 5년 · 각 항목을 클릭하면 세부 내용을 확인할 수 있습니다.</p>
     </div>
 
-    <div class="cur-job reveal">
-      <div class="cj-main">
-        <h3>🏭 대상㈜ BIO공장 · 경영지원팀</h3>
-        <div class="cj-meta">인사·총무 대리 (정규직) · 2021.12 ~ 재직중 (4년 7개월)</div>
-      </div>
-      <div class="cj-tags">
-        <span class="t-period">상주 400명 사업장</span>
-        <span class="t-period">총무 5년차</span>
-      </div>
-    </div>
-
-    <div class="detail-list">
-
-      <div class="t-item reveal open">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="true">
-            <div>
-              <h3>🤝 노무관리 및 노사관계</h3>
-              <div class="t-meta">상주 400명 사업장 · 단체교섭 실무 참여</div>
-              <div class="d-badges"><span class="t-period">재직 기간 노동분쟁 0건</span></div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>상주 인원 400명(정규직·도급사 포함) 사업장 노무 실무 담당</li>
-              <li>단체교섭 사측 실무진 참여 — 요구안 정리, 임금·복리후생 현황, 비교 자료 등 교섭 자료 작성</li>
-              <li>노사협의회·산업안전보건위원회 분기별 운영 실무(안건 조율·회의체 운영)</li>
-              <li>징계·휴직·복직·전보 등 인사 이슈 처리</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
+    <div class="timeline">
       <div class="t-item reveal">
         <div class="t-card">
           <div class="t-head" role="button" tabindex="0" aria-expanded="false">
             <div>
-              <h3>📑 계약 및 협력사 관리</h3>
-              <div class="t-meta">6개 분야 도급·위탁 계약 총괄</div>
-              <div class="d-badges"><span class="t-period">6개 분야 계약 총괄</span><span class="t-period">마감 지연 0건</span></div>
+              <h3>🏭 대상㈜ BIO공장 · 경영지원팀</h3>
+              <div class="t-meta">인사·총무 대리 (정규직) · 2021.12 ~ 재직중 (4년 7개월)</div>
             </div>
             <div class="t-arrow">▾</div>
           </div>
           <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>포장·미화·일용 인력 / 설비보전 / 구내식당 위탁 / 방충방서 / 경비 / 통근버스 — 6개 분야 도급·위탁사 계약 체결·갱신·관리 총괄</li>
-              <li>구내식당·사택·통근버스 등 400명 사업장 복지 인프라 계약·운영</li>
-              <li>시설 유지보수 계약 관리, 계약 갱신 시 복수 견적 비교 기반 비용 관리</li>
-              <li>ERP 기반 도급비·위탁비 월 마감 담당</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <h3>🛃 AEO 수출입 안전관리</h3>
-              <div class="t-meta">공장 운영 부문 담당 · 갱신 심사 직접 대응</div>
-              <div class="d-badges"><span class="t-period">심사관 인터뷰 직접 대응</span><span class="t-period">공인 유지</span></div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>AEO(수출입 안전관리 우수업체) 공인 유지 실무 — 공장 운영 부문 담당자</li>
-              <li>갱신 심사 시 심사관 인터뷰 직접 대응 및 심사 대응 자료 전체 작성</li>
-              <li>출입통제·경비실 운영 등 물리적 보안 기준 수립·관리</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <h3>💻 업무 디지털화 및 프로세스 개선</h3>
-              <div class="t-meta">무예산 시스템 구축 · 월 20건+ 처리</div>
-              <div class="d-badges"><span class="t-period">월 20건+ 처리</span><span class="t-period">무예산 구축</span></div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>카카오톡 채널 + 웹앱 연동 모바일 시설민원 처리 시스템 무예산 구축</li>
-              <li>유선·구두 접수 방식을 디지털화 — 접수→처리→회신 이력 관리 체계 확립</li>
-              <li>도입 후 월 20건 이상 민원 접수·처리, 누락 없는 이력 관리 정착</li>
-              <li>Python(openpyxl) 기반 엑셀 자동화 및 AI 활용 문서 프로세스 정착</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <h3>🏛️ 재단법인(장학회) 운영</h3>
-              <div class="t-meta">공익법인 간사 · 대관·컴플라이언스</div>
-              <div class="d-badges"><span class="t-period">교육청 감사 대응</span></div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>공익 재단법인 간사로서 이사회 운영·장학사업 집행 실무 총괄</li>
-              <li>교육청 검열(감사) 대응 — 회계·사업 보고 자료 작성 및 현장 대응</li>
-              <li>재단 결산·공시 등 공익법인 관리 업무</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <h3>🏢 총무 전반 운영</h3>
-              <div class="t-meta">자산·인허가·행사·안전 등 사업장 운영 기반</div>
-              <div class="d-badges"><span class="t-period">사업장 운영 기반 총괄</span></div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-            <ul>
-              <li>자산·비품 관리, 시설·자산 보험 관리, 인허가 유지관리, 제세공과금 납부</li>
-              <li>사내 행사 주관, 신규입사자·방문객 교육 및 안내</li>
-              <li>직장예비군·민방위 관리, 사원 보건·위생, 문서관리</li>
-              <li>사무실 인테리어 및 시설물 공사 진행</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-card">
-          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
-            <div>
-              <h3>🗂️ 담당 업무 범위 한눈에 보기</h3>
-              <div class="t-meta">인사 · 노무 · 계약 · 자산/시설 · 행정 · 안전 6개 영역</div>
-            </div>
-            <div class="t-arrow">▾</div>
-          </div>
-          <div class="t-body"><div class="t-body-inner">
-<div class="t-duty-grid">
+            <div class="t-duty-grid">
               <div class="t-duty">
                 <h5>👥 인사관리</h5>
                 <ul>
@@ -783,10 +510,6 @@
         </div>
       </div>
 
-    </div>
-
-    <h3 class="sub-h reveal">이전 경력 및 학력</h3>
-    <div class="timeline">
       <div class="t-item reveal">
         <div class="t-card">
           <div class="t-head" role="button" tabindex="0" aria-expanded="false">
@@ -844,74 +567,177 @@
   </div>
 </section>
 
-<!-- LIVE SHOWCASE -->
-<section id="live">
+<!-- CAREER DETAIL (경력기술서) -->
+<section id="detail">
   <div class="wrap">
     <div class="reveal">
-      <div class="sec-label">Live Project</div>
-      <h2 class="sec-title">직접 만든 <span class="grad-text">임직원 통합 접수창구</span></h2>
-      <p class="sec-desc">지금 이 순간에도 공장에서 실제로 운용되고 있는 시스템입니다. 아래 화면에서 직접 사용해보세요.</p>
-    </div>
-    <div class="show-grid">
-      <div class="phone-wrap reveal">
-        <div class="phone">
-          <div class="p-island"></div>
-          <div class="p-screen" id="phoneScreen">
-            <div class="p-head">
-              <b>시설민원 접수</b>
-              <span>대상㈜ BIO공장 · 카카오톡 채널 연동</span>
-            </div>
-            <div class="p-body">
-              <div class="p-cats"><i>⚡ 전기</i><i>🔧 설비</i><i>🧹 미화</i><i>📹 보안</i><i>🚿 배관</i></div>
-              <div class="p-field">📍 위치를 선택해주세요</div>
-              <div class="p-field">✏️ 불편사항을 입력해주세요</div>
-              <div class="p-field">📷 사진 첨부 (선택)</div>
-              <div class="p-btn">민원 접수하기</div>
-              <div class="p-list">
-                <b>최근 접수 현황</b>
-                <div class="p-item"><span>2공장 탈의실 조명 깜빡임</span><em class="st-done">회신완료</em></div>
-                <div class="p-item"><span>구내식당 앞 배수구 막힘</span><em class="st-ing">처리중</em></div>
-                <div class="p-item"><span>사무동 3층 냉방 약함</span><em class="st-new">접수</em></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="show-info reveal">
-        <span class="live-badge">LIVE · 현재 운용중</span>
-        <h3>흩어져 있던 불편사항 접수를<br><span class="grad-text">하나의 창구로</span></h3>
-        <p>5년간 총무 업무를 하며 유선, 구두, 쪽지로 <strong>제각각 흩어져 들어오는 불편사항</strong>을 하나로 모아야 할 필요를 느꼈습니다. 접수 방식이 통일되지 않으니 누락이 생기고, 처리 이력도 남지 않았기 때문입니다.</p>
-        <p>그래서 카카오톡 채널과 웹앱을 직접 연동해 <strong>접수 창구를 단일화</strong>했습니다. 불편사항 신고부터 근무복·안전화 신청까지 하나의 창구에서 익명으로 접수되고, 모든 건이 접수 → 처리 → 회신까지 이력으로 관리됩니다.</p>
-        <p><strong>회사 비용 0원.</strong> 무료 도구만으로 구축해 현재까지 운용 중이며, 매월 20건 이상의 민원을 누락 없이 처리하고 있습니다.</p>
-        <div class="show-stats">
-          <div class="show-stat"><b class="grad-text">0원</b><span>구축·운영 비용</span></div>
-          <div class="show-stat"><b class="grad-text">20건+</b><span>월 평균 처리</span></div>
-          <div class="show-stat"><b class="grad-text">100%</b><span>접수 이력 관리</span></div>
-        </div>
-      </div>
+      <div class="sec-label">Career Detail</div>
+      <h2 class="sec-title">경력기술서 <span class="grad-text">— 성과 중심</span></h2>
+      <p class="sec-desc">대상㈜ BIO공장 경영지원팀(2021.12 ~ 재직중), 상주 인원 400명 사업장에서 인사·노무·총무·계약 실무를 수행하며 만든 결과입니다. 각 항목을 클릭하면 세부 성과를 확인할 수 있습니다.</p>
     </div>
 
-    <div class="ba-wrap reveal">
-      <div class="ba-col ba-before">
-        <span class="ba-tag">BEFORE</span>
-        <div class="ba-flow">
-          <div class="ba-node">📞 전화 접수</div>
-          <div class="ba-node">💬 카톡·쪽지</div>
-          <div class="ba-node">🗣️ 구두 전달</div>
+    <div class="detail-list">
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>🤝 노무관리 및 노사관계</h3>
+              <div class="t-meta">상주 400명 사업장 · 단체교섭 실무 참여</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>상주 인원 400명(정규직·도급사 포함) 사업장 노무 실무 담당</li>
+              <li>단체교섭 사측 실무진 참여 — 요구안 정리, 임금·복리후생 현황, 비교 자료 등 교섭 자료 작성</li>
+              <li>노사협의회·산업안전보건위원회 분기별 운영 실무(안건 조율·회의체 운영)</li>
+              <li>징계·휴직·복직·전보 등 인사 이슈 처리</li>
+            </ul>
+            <div class="d-badges"><span class="t-period">재직 기간 노동분쟁 0건</span></div>
+          </div></div>
         </div>
-        <div class="ba-arrow">↓</div>
-        <div class="ba-out ba-bad">접수 누락 · 담당자 불명확 · 처리현황 확인 불가</div>
       </div>
-      <div class="ba-mid">→</div>
-      <div class="ba-col ba-after">
-        <span class="ba-tag on">AFTER</span>
-        <div class="ba-flow">
-          <div class="ba-node">📱 카카오채널 단일 창구</div>
-          <div class="ba-node">🗂️ 접수 이력 자동 기록</div>
-          <div class="ba-node">✅ 처리 결과 채널 공지</div>
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>📑 계약 및 협력사 관리</h3>
+              <div class="t-meta">6개 분야 도급·위탁 계약 총괄</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>포장·미화·일용 인력 / 설비보전 / 구내식당 위탁 / 방충방서 / 경비 / 통근버스 — 6개 분야 도급·위탁사 계약 체결·갱신·관리 총괄</li>
+              <li>구내식당·사택·통근버스 등 400명 사업장 복지 인프라 계약·운영</li>
+              <li>시설 유지보수 계약 관리, 계약 갱신 시 복수 견적 비교 기반 비용 관리</li>
+              <li>ERP 기반 도급비·위탁비 월 마감 담당</li>
+            </ul>
+            <div class="d-badges"><span class="t-period">6개 분야 계약 총괄</span><span class="t-period">마감 지연 0건</span></div>
+          </div></div>
         </div>
-        <div class="ba-arrow">↓</div>
-        <div class="ba-out ba-good">누락 없는 이력 관리 · 월 20건+ 회신 완료 · 비용 0원</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>🛃 AEO 수출입 안전관리</h3>
+              <div class="t-meta">공장 운영 부문 담당 · 갱신 심사 직접 대응</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>AEO(수출입 안전관리 우수업체) 공인 유지 실무 — 공장 운영 부문 담당자</li>
+              <li>갱신 심사 시 심사관 인터뷰 직접 대응 및 심사 대응 자료 전체 작성</li>
+              <li>출입통제·경비실 운영 등 물리적 보안 기준 수립·관리</li>
+            </ul>
+            <div class="d-badges"><span class="t-period">심사관 인터뷰 직접 대응</span><span class="t-period">공인 유지</span></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>🏛️ 재단법인(장학회) 운영</h3>
+              <div class="t-meta">공익법인 간사 · 대관·컴플라이언스</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>공익 재단법인 간사로서 이사회 운영·장학사업 집행 실무 총괄</li>
+              <li>교육청 검열(감사) 대응 — 회계·사업 보고 자료 작성 및 현장 대응</li>
+              <li>재단 결산·공시 등 공익법인 관리 업무</li>
+            </ul>
+            <div class="d-badges"><span class="t-period">교육청 감사 대응</span></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>💻 업무 디지털화 및 프로세스 개선</h3>
+              <div class="t-meta">무예산 시스템 구축 · 월 20건+ 처리</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>카카오톡 채널 + 웹앱 연동 모바일 시설민원 처리 시스템 무예산 구축</li>
+              <li>유선·구두 접수 방식을 디지털화 — 접수→처리→회신 이력 관리 체계 확립</li>
+              <li>도입 후 월 20건 이상 민원 접수·처리, 누락 없는 이력 관리 정착</li>
+              <li>Python(openpyxl) 기반 엑셀 자동화 및 AI 활용 문서 프로세스 정착</li>
+            </ul>
+            <div class="d-badges"><span class="t-period">월 20건+ 처리</span><span class="t-period">무예산 구축</span></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-card">
+          <div class="t-head" role="button" tabindex="0" aria-expanded="false">
+            <div>
+              <h3>🏢 총무 전반 운영</h3>
+              <div class="t-meta">자산·인허가·행사·안전 등 사업장 운영 기반</div>
+            </div>
+            <div class="t-arrow">▾</div>
+          </div>
+          <div class="t-body"><div class="t-body-inner">
+            <ul>
+              <li>자산·비품 관리, 시설·자산 보험 관리, 인허가 유지관리, 제세공과금 납부</li>
+              <li>사내 행사 주관, 신규입사자·방문객 교육 및 안내</li>
+              <li>직장예비군·민방위 관리, 사원 보건·위생, 문서관리</li>
+              <li>사무실 인테리어 및 시설물 공사 진행</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCY -->
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Core Competency</div>
+      <h2 class="sec-title">5가지 <span class="grad-text">핵심 역량</span></h2>
+      <p class="sec-desc">법률 기반의 사고와 현장 운영 경험이 결합된 실무형 역량입니다.</p>
+    </div>
+    <div class="chip-groups">
+      <div class="chip-card reveal">
+        <h3><span class="ci">⚖️</span>법률 기반 사고</h3>
+        <p>법령과 사내 규정을 기반으로 업무를 수행하며 리스크를 사전에 검토합니다.</p>
+        <div class="chips"><span class="chip">법학 전공</span><span class="chip">규정 검토</span><span class="chip">사전 리스크 점검</span></div>
+      </div>
+      <div class="chip-card reveal">
+        <h3><span class="ci">⚙️</span>운영관리</h3>
+        <p>자산 취득부터 운영, 유지관리, 계약, 보안까지 운영체계를 구축하고 개선합니다.</p>
+        <div class="chips"><span class="chip">자산관리</span><span class="chip">시설운영</span><span class="chip">ERP 정산</span><span class="chip">계약관리</span></div>
+      </div>
+      <div class="chip-card reveal">
+        <h3><span class="ci">📐</span>프로젝트 관리</h3>
+        <p>신축 프로젝트에서 다양한 이해관계자를 조율하며 운영기준을 수립했습니다.</p>
+        <div class="chips"><span class="chip">TF 참여</span><span class="chip">운영기준 수립</span><span class="chip">준공 안정화</span></div>
+      </div>
+      <div class="chip-card reveal">
+        <h3><span class="ci">💬</span>Communication</h3>
+        <p>유관부서·협력업체·공공기관과 원활하게 협업하며 문제를 해결합니다.</p>
+        <div class="chips"><span class="chip">유관부서 협업</span><span class="chip">협력업체 조율</span><span class="chip">공공기관 대응</span></div>
+      </div>
+      <div class="chip-card reveal">
+        <h3><span class="ci">🛡️</span>Risk Management</h3>
+        <p>법적 리스크와 운영 리스크를 사전에 검토하여 안정적인 운영환경을 만듭니다.</p>
+        <div class="chips"><span class="chip">법적 리스크</span><span class="chip">운영 리스크</span><span class="chip">안전관리</span></div>
       </div>
     </div>
   </div>
@@ -922,11 +748,66 @@
   <div class="wrap">
     <div class="reveal">
       <div class="sec-label">Featured Projects</div>
-      <h2 class="sec-title">주요 프로젝트 <span class="grad-text">4건</span></h2>
-      <p class="sec-desc">국제 인증(ISO/FSSC) 운영부터 총 80억 원 규모의 신축·이전 프로젝트까지, 인허가·보안·운영체계 구축을 담당했습니다.</p>
+      <h2 class="sec-title">주요 프로젝트 <span class="grad-text">5건</span></h2>
+      <p class="sec-desc">국제 인증(ISO/FSSC) 운영부터 총 85억 원 규모의 신축·리모델링·이전 프로젝트까지, 인허가·보안·운영체계 구축을 담당했습니다.</p>
     </div>
 
     <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-visual">
+          <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" aria-label="사무환경 개선 및 통합 사무동 구성도">
+            <defs>
+              <linearGradient id="pg4" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <!-- before: 기존 임대 사무실 -->
+            <rect x="30" y="16" width="185" height="76" rx="14" fill="none" stroke="url(#pg4)" stroke-width="1.6" opacity="0.6"/>
+            <text x="122" y="40" font-size="17" text-anchor="middle">🏢</text>
+            <text x="122" y="63" fill="currentColor" font-size="13" text-anchor="middle" font-weight="700">기존 임대 사무실</text>
+            <text x="122" y="81" fill="currentColor" font-size="10.5" text-anchor="middle" opacity="0.7">노후화 · 공간 분산</text>
+            <!-- process: 환경 개선 공사 -->
+            <rect x="245" y="16" width="185" height="76" rx="14" fill="none" stroke="url(#pg4)" stroke-width="1.6" opacity="0.6"/>
+            <text x="337" y="40" font-size="17" text-anchor="middle">🚧</text>
+            <text x="337" y="63" fill="currentColor" font-size="13" text-anchor="middle" font-weight="700">환경 개선 공사</text>
+            <text x="337" y="81" fill="currentColor" font-size="10.5" text-anchor="middle" opacity="0.7">리모델링 · 공간 재구성</text>
+            <!-- connectors -->
+            <line x1="122" y1="92" x2="122" y2="108" stroke="url(#pg4)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <line x1="337" y1="92" x2="337" y2="108" stroke="url(#pg4)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <line x1="122" y1="108" x2="337" y2="108" stroke="url(#pg4)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <line x1="230" y1="108" x2="230" y2="128" stroke="url(#pg4)" stroke-width="2"/>
+            <path d="M223 121 L230 129 L237 121" fill="none" stroke="url(#pg4)" stroke-width="2"/>
+            <!-- after: 신규 통합 사무동 -->
+            <rect x="30" y="134" width="400" height="100" rx="18" fill="url(#pg4)" opacity="0.28"/>
+            <rect x="30" y="134" width="400" height="100" rx="18" fill="none" stroke="url(#pg4)" stroke-width="2.5"/>
+            <text x="230" y="164" font-size="20" text-anchor="middle">🏢</text>
+            <text x="230" y="192" fill="currentColor" font-size="15" text-anchor="middle" font-weight="800">신규 통합 사무동</text>
+            <text x="230" y="215" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">업무공간 · 로비 · 화상회의실 · 교육장</text>
+            <!-- result bar -->
+            <rect x="30" y="246" width="400" height="38" rx="12" fill="url(#pg4)" opacity="0.16"/>
+            <text x="230" y="270" fill="currentColor" font-size="12.5" text-anchor="middle" font-weight="700">연간 임대료 3,600만 원 절감</text>
+          </svg>
+        </div>
+        <div class="proj-info">
+          <span class="p-badge">2026.08 ~ 2026.12 · 총 공사비 5억 원</span>
+          <h3>사무환경 개선 및 효율화 공사</h3>
+          <p>노후화된 기존 임대 사무실을 리모델링한 신규 사무동으로 이전하고, 업무·회의·교육 공간을 통합 구축하여
+            근무환경과 운영 효율을 개선했습니다. 또한 기존 임대 사무실의 통합 이전을 통해
+            <b>연간 3,600만 원의 임대료를 절감</b>했습니다.</p>
+          <ul class="proj-points">
+            <li>노후 사무환경 개선 및 신규 사무동 통합 이전</li>
+            <li>대외 방문객 응대를 위한 로비 환경 개선</li>
+            <li>화상회의 인프라 구축을 통한 대면 회의 및 출장 수요 감소</li>
+            <li>교육장 자체 운영을 통한 교육 공간 활용성 확보</li>
+          </ul>
+          <div class="proj-results">
+            <span class="chip">공간 개선 · 노후 사무환경·로비 리모델링</span>
+            <span class="chip">업무 효율화 · 화상회의실·교육장 구축</span>
+            <span class="chip">비용 절감 · 연간 임대료 3,600만 원</span>
+          </div>
+        </div>
+      </div>
+
       <div class="proj-card reveal">
         <div class="proj-visual">
           <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" aria-label="복지동 구성 개념 이미지">
@@ -1130,44 +1011,6 @@
   </div>
 </section>
 
-<!-- COMPETENCY -->
-<section id="skills">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="sec-label">Core Competency</div>
-      <h2 class="sec-title">5가지 <span class="grad-text">핵심 역량</span></h2>
-      <p class="sec-desc">법률 기반의 사고와 현장 운영 경험이 결합된 실무형 역량입니다.</p>
-    </div>
-    <div class="chip-groups">
-      <div class="chip-card reveal">
-        <h3><span class="ci">⚖️</span>법률 기반 사고</h3>
-        <p>법령과 사내 규정을 기반으로 업무를 수행하며 리스크를 사전에 검토합니다.</p>
-        <div class="chips"><span class="chip">법학 전공</span><span class="chip">규정 검토</span><span class="chip">사전 리스크 점검</span></div>
-      </div>
-      <div class="chip-card reveal">
-        <h3><span class="ci">⚙️</span>운영관리</h3>
-        <p>자산 취득부터 운영, 유지관리, 계약, 보안까지 운영체계를 구축하고 개선합니다.</p>
-        <div class="chips"><span class="chip">자산관리</span><span class="chip">시설운영</span><span class="chip">ERP 정산</span><span class="chip">계약관리</span></div>
-      </div>
-      <div class="chip-card reveal">
-        <h3><span class="ci">📐</span>프로젝트 관리</h3>
-        <p>신축 프로젝트에서 다양한 이해관계자를 조율하며 운영기준을 수립했습니다.</p>
-        <div class="chips"><span class="chip">TF 참여</span><span class="chip">운영기준 수립</span><span class="chip">준공 안정화</span></div>
-      </div>
-      <div class="chip-card reveal">
-        <h3><span class="ci">💬</span>Communication</h3>
-        <p>유관부서·협력업체·공공기관과 원활하게 협업하며 문제를 해결합니다.</p>
-        <div class="chips"><span class="chip">유관부서 협업</span><span class="chip">협력업체 조율</span><span class="chip">공공기관 대응</span></div>
-      </div>
-      <div class="chip-card reveal">
-        <h3><span class="ci">🛡️</span>Risk Management</h3>
-        <p>법적 리스크와 운영 리스크를 사전에 검토하여 안정적인 운영환경을 만듭니다.</p>
-        <div class="chips"><span class="chip">법적 리스크</span><span class="chip">운영 리스크</span><span class="chip">안전관리</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- SPECIAL EXPERIENCE -->
 <section id="special">
   <div class="wrap">
@@ -1276,10 +1119,6 @@
   function setTheme(t){
     root.setAttribute('data-theme', t);
     themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
-    // iOS WebKit: 테마 변경이 body 배경까지 전부 반영되도록 페이지 전체 강제 리페인트
-    document.body.style.display = 'none';
-    void document.body.offsetHeight;
-    document.body.style.display = '';
   }
   themeBtn.addEventListener('click', () => {
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -1296,7 +1135,7 @@
   const linkEls = [...navLinks.querySelectorAll('a')];
   let activeLink = null;
   function movePill(el){
-    if(!el || window.innerWidth <= 960){ pill.style.opacity = 0; return; }
+    if(!el || window.innerWidth <= 820){ pill.style.opacity = 0; return; }
     pill.style.left = el.offsetLeft + 'px';
     pill.style.width = el.offsetWidth + 'px';
     pill.style.opacity = 1;
@@ -1337,16 +1176,6 @@
     });
   });
 
-  // 기본으로 펼쳐진 항목의 높이 초기화
-  document.querySelectorAll('.t-item.open .t-body').forEach(b => {
-    b.style.maxHeight = b.scrollHeight + 'px';
-  });
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.t-item.open .t-body').forEach(b => {
-      b.style.maxHeight = b.scrollHeight + 'px';
-    });
-  });
-
   // reveal on scroll
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -1357,13 +1186,6 @@
   window.addEventListener('resize', () => {
     document.querySelectorAll('.t-item.open .t-body').forEach(b => b.style.maxHeight = b.scrollHeight + 'px');
   });
-
-  // live showcase: 실제 민원 사이트 URL을 넣으면 아이폰 화면에 실제 사이트가 표시됩니다.
-  const SHOWCASE_URL = 'https://yooyonghwan.github.io/daesangbio/';
-  if(SHOWCASE_URL){
-    const sc = document.getElementById('phoneScreen');
-    sc.innerHTML = '<iframe src="' + SHOWCASE_URL + '" loading="lazy" title="시설민원 접수 시스템"></iframe>';
-  }
 </script>
 </body>
 </html>
